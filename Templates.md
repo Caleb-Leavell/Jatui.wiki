@@ -13,3 +13,9 @@ Jatui supports 3 levels of abstracting complex modules that increase in both cap
 
 ## Built-in Templates
 
+### ConfirmationPrompt
+### NumberedList
+### NumberedModuleSelector
+### TextChain
+### PasswordInput
+### InputHandler
