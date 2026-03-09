@@ -5,7 +5,7 @@ _Note: This wiki is currently in the outlining phase and most information has no
 Welcome to Jatui! The goal of this wiki is to provide a beginner-friendly introduction to the most important features of this library. If you ever need a detailed overview of a specific feature, the javadoc is available [here](https://caleb-leavell.github.io/Jatui/).
 
 ## Motivation
-The Cooked-terminal Text User Interface is one of the most basic forms of UI (trumped only by arg-parsing CLIs). For many applications (e.g., prototypes, tools, installers, experimentation), a cooked-terminal TUI is the best choice because it's straightforward to implement and is supported by more platforms. However, writing a TUI in native Java can get very messy very quickly. To demonstrate this, let's build a simple random number generator:
+The Cooked-terminal Text User Interface is one of the most basic forms of UI, surpassed only by argument-parsing Command Line Interfaces. For many applications (e.g., prototypes, tools, installers, experimentation), a cooked-terminal TUI is the best choice because it's straightforward to implement and is supported by more platforms. However, writing a TUI in native Java can get very messy very quickly. To demonstrate this, let's build a simple random number generator:
 
 ```java
         Scanner scanner = new Scanner(System.in);
