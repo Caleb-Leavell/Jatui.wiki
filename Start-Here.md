@@ -34,7 +34,7 @@ The Cooked-terminal Text User Interface is one of the most basic forms of UI, su
         System.out.println("Exiting...");
 ```
 
-This example is fairly straightforward to follow, but suppose you implemented this then decided you needed to make a refactor to the application (e.g., adding ansi styling, changing the input source, reusing a piece of the TUI with some tweaks, etc.). This would all be doable, but it becomes very painful to implement and readability goes downhill very quickly the bigger the project gets. In short, **native Java isn't scalable** for TUI applications.
+This example is fairly straightforward to follow, but suppose you implemented this then decided you needed to make a refactor to the application (e.g., adding ansi styling, changing the input source, reusing a piece of the TUI with some tweaks, etc.). This would all be doable, but it becomes very painful to implement and readability goes downhill very quickly the bigger the project gets. In short, **native Java becomes more difficult to scale and maintain** the more complex an application grows.
 
 This is how you would implement the same application using Jatui:
 
