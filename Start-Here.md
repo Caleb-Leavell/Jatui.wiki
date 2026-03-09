@@ -83,4 +83,4 @@ to the end of the home module.
 
 The purpose of this example is to show that, while native Java remains useful for simple cases, Jatui is often the superior choice when complexity starts creeping into your TUI. This wiki will walk through the core concepts of Jatui and demonstrate how to build scalable, modular TUIs using the library.
 
-Next: [A Modular Approach to TUIs ](https://github.com/Caleb-Leavell/Jatui/wiki/Modules)
+*Next:* [A Modular Approach to TUIs ](https://github.com/Caleb-Leavell/Jatui/wiki/Modules)
