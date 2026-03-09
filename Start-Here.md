@@ -11,7 +11,7 @@ It focuses on scalability, composability, and readability by structuring applica
 
 ## Motivation
 
-The Cooked-terminal Text User Interface is one of the most basic forms of UI, surpassed only by argument-parsing Command Line Interfaces. For many applications (e.g., prototypes, tools, installers, experimentation), a cooked-terminal TUI is the best choice because it's straightforward to implement and is supported by more platforms. However, writing a TUI in native Java can get very messy very quickly. To demonstrate this, let's build a simple random number generator:
+The Cooked-terminal Text User Interface is one of the most basic forms of UI, surpassed only by argument-parsing Command-Line Interfaces. For many applications (e.g., prototypes, tools, installers, experimentation), a cooked-terminal TUI is the best choice because it's straightforward to implement and is supported by more platforms. However, writing a TUI in native Java can get very messy very quickly. To demonstrate this, let's build a simple random number generator:
 
 ```java
         Scanner scanner = new Scanner(System.in);
