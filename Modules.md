@@ -11,7 +11,7 @@ At the core of Jatui is the [TUIModule](https://caleb-leavell.github.io/Jatui/co
 - `ansi` (to determine the styling of the module)
 - `enableAnsi` (a flag that says whether the styling should be applied)
 
-Additionally, every TUIModule has a list of `children` modules that will be linearly run after the parent finishes execution. This fundamentally makes a Jatui TUI a [Directed Graph](https://caleb-leavell.github.io/Jatui/com/calebleavell/jatui/core/DirectedGraphNode.html) of modules. 
+Additionally, every TUIModule has a list of `children` modules that are executed sequentially after the parent finishes. This fundamentally makes a Jatui TUI a [Directed Graph](https://caleb-leavell.github.io/Jatui/com/calebleavell/jatui/core/DirectedGraphNode.html) of modules. 
 
 ## Creating and Running a TUIModule
 
