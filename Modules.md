@@ -28,3 +28,5 @@ Additionally, every TUIModule has a list of `children` modules that will be line
 ### ContainerModule
 
 ## Example
+
+*Next:* [Builders and Properties](https://github.com/Caleb-Leavell/Jatui/wiki/Builders-and-Properties)
