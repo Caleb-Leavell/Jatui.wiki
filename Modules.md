@@ -15,6 +15,18 @@ Additionally, every TUIModule has a list of `children` modules that are executed
 
 ## Creating and Running a TUIModule
 
+To create a TUIModule, we use the corresponding [Builder](https://caleb-leavell.github.io/Jatui/com/calebleavell/jatui/modules/TextInputModule.Builder.html) (we'll talk more about Builders in the [next section](https://github.com/Caleb-Leavell/Jatui/wiki/Builders-and-Properties)). Let's build and run a simple TextModule that displays "Hello, World!" 
+
+```java
+TextModule helloWorld = TextModule.builder("hello-world", "Hello, World!").build();
+helloWorld.start();
+```
+ 
+Every module we create will need a **unique name** that's used for referencing at runtime (it even allows forward referencing in some cases!), as well as any other fields needed by the module type (the display text, in this case).
+Note that this example worked without an [ApplicationModule](https://caleb-leavell.github.io/Jatui/com/calebleavell/jatui/modules/ApplicationModule.html)! More on this later.
+
+[children]
+
 ## The Primitive Modules
 
 ### TextModule
