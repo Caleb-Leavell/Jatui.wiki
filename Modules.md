@@ -1,4 +1,4 @@
-# A Modular Approach to TUIs
+## A Modular Approach to TUIs
 Why might we want to modularize TUI development? Similarly to other declarative UI libraries, a modular UI framework allows for organized, dynamic, reusable units that can be run, edited, or copied as needed. Not only can this accelerate development, but it often makes code significantly more readable as well.
 
 ## The TUIModule
