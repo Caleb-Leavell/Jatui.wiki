@@ -1,4 +1,5 @@
-# Jatui Wiki
+## 
+Jatui Wiki
 
 _Note: This wiki is currently in the outlining phase and most information has not been added._
 
