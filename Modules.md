@@ -25,7 +25,27 @@ helloWorld.start();
 Every module we create will need a **unique name** that's used for referencing at runtime (it even allows forward referencing in some cases!), as well as any other fields needed by the module type (the display text, in this case).
 Note that this example worked without an [ApplicationModule](https://caleb-leavell.github.io/Jatui/com/calebleavell/jatui/modules/ApplicationModule.html)! More on this later.
 
-[children]
+Next, let's add a couple children to this module. We'll use the [addChildren ](https://caleb-leavell.github.io/Jatui/com/calebleavell/jatui/modules/TUIModule.Builder.html#addChildren(com.calebleavell.jatui.modules.TUIModule.Builder...)) method:
+
+```java
+TextModule helloWorld = TextModule.builder("hello-world", "Hello, World!")
+        .addChildren(
+                TextModule.builder("child-1", "This is a child."),
+                TextModule.builder("child-2", "This is the second child!")
+        )
+        .build();
+
+helloWorld.start();
+```
+
+Output:
+```
+Hello, World!
+This is a child.
+This is the second child!
+```
+
+An important thing to note is that we don't call [build](https://caleb-leavell.github.io/Jatui/com/calebleavell/jatui/modules/TUIModule.Builder.html#build()) on the children; when modules are being built, they take them in as builders and the scheduler handles building them for us at runtime. This reduces verbosity and makes reactive user interactions easier (see [this](https://github.com/Caleb-Leavell/Jatui/wiki/Worked-Example-3:-Rect-Toy) for a concrete example).
 
 ## The Primitive Modules
 
