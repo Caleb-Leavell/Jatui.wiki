@@ -45,7 +45,7 @@ This is a child.
 This is the second child!
 ```
 
-An important thing to note is that we don't call [build](https://caleb-leavell.github.io/Jatui/com/calebleavell/jatui/modules/TUIModule.Builder.html#build()) on the children; when modules are being built, they take them in as builders and the scheduler handles building them for us at runtime. This reduces verbosity and makes reactive user interactions easier (see [this](https://github.com/Caleb-Leavell/Jatui/wiki/Worked-Example-3:-Rect-Toy) for a concrete example).
+An important thing to note is that we don't call [build](https://caleb-leavell.github.io/Jatui/com/calebleavell/jatui/modules/TUIModule.Builder.html#build()) on the children; instead, they take their children in as builders and the scheduler handles building them for us at runtime. This reduces verbosity and makes reactive user interactions easier (see [this](https://github.com/Caleb-Leavell/Jatui/wiki/Worked-Example-3:-Rect-Toy) for a concrete example).
 
 ## The Primitive Modules
 
