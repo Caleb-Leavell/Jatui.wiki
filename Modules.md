@@ -50,6 +50,40 @@ An important thing to note is that we don't call [build](https://caleb-leavell.g
 ## The Primitive Modules
 
 ### TextModule
+[`TextModule`](https://caleb-leavell.github.io/Jatui/com/calebleavell/jatui/modules/TextModule.html) does exactly what it says: it writes text!
+
+A `TextModule` exposes three important properties:
+
+1. `text`
+2. `printNewLine`
+3. `outputType`
+
+#### [`text`](https://caleb-leavell.github.io/Jatui/com/calebleavell/jatui/modules/TextModule.Builder.html#text(java.lang.String))
+
+The `text` property determines the text that the module outputs. Its behavior changes depending on the configured `outputType` (see below).
+
+You can set the text by doing:
+```java
+TextModule.Builder myText = TextModule.builder("my-text", "Hello, World!"); // required initial setting
+myText.build().start();
+
+myText.text("Updated Text"); // optional updating
+myText.build().start();
+```
+Output:
+```
+Hello, World!
+Updated Text
+```
+
+#### 2. `printNewLine`
+The `printNewLine` property simply flags whether the module should print a `\n` (or OS-equivalent) after writing the rest of the text.
+
+#### 3. `outputType`
+The `ouptutType` property determines what the `TextModule` does with the `text` property. There are currently two types of output types:
+
+1. Display Text (default)
+2. Display App State
 
 ### TextInputModule
 
