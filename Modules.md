@@ -108,6 +108,7 @@ The `ouptutType` property determines what the `TextModule` does with the `text` 
 1. Display Text (default): This has the same behavior as [above](https://github.com/Caleb-Leavell/Jatui/wiki/Modules/_edit#text); it simply prints whatever is in the `text` field.
 
 [TODO - move ApplicationModule to above this so that we discuss input first]
+
 2. Display App State: We'll discuss [later](https://github.com/Caleb-Leavell/Jatui/wiki/Modules/_edit#applicationmodule) about how to store application state (e.g., user input). This output type prints the [`toString`](https://docs.oracle.com/javase/8/docs/api/java/lang/Object.html#toString--) of whatever is stored at the location passed to the `text` field.
 
 Example:
