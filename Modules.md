@@ -49,8 +49,21 @@ An important thing to note is that we don't call [build](https://caleb-leavell.g
 
 ## The Primitive Modules
 
+### ApplicationModule
+An `ApplicationModule` is the root of most Jatui TUIs. It has three main jobs:
+1. Provide an entry-point, or [`home`](https://caleb-leavell.github.io/Jatui/com/calebleavell/jatui/modules/ApplicationModule.Builder.html#home(com.calebleavell.jatui.modules.TUIModule.Builder)), of the TUI
+2. Store application state while the TUI is running
+3. Provide an exit-point, or [`onExit`](https://caleb-leavell.github.io/Jatui/com/calebleavell/jatui/modules/ApplicationModule.Builder.html#home(com.calebleavell.jatui.modules.TUIModule.Builder)), after the main TUI is finished.
+
+#### [`home`](https://caleb-leavell.github.io/Jatui/com/calebleavell/jatui/modules/ApplicationModule.Builder.html#home(com.calebleavell.jatui.modules.TUIModule.Builder)) and [`onExit`](https://caleb-leavell.github.io/Jatui/com/calebleavell/jatui/modules/ApplicationModule.Builder.html#home(com.calebleavell.jatui.modules.TUIModule.Builder))
+The `home` and `onExit` are the first and last modules to run in the TUI. 
+
+You can view the current implementation of the default `onExit` [here](https://github.com/Caleb-Leavell/Jatui/blob/main/src/main/java/com/calebleavell/jatui/modules/ApplicationModule.java#L40).
+
+#### Application State
+
 ### TextModule
-[`TextModule`](https://caleb-leavell.github.io/Jatui/com/calebleavell/jatui/modules/TextModule.html) does exactly what it says: it writes text!
+A [`TextModule`](https://caleb-leavell.github.io/Jatui/com/calebleavell/jatui/modules/TextModule.html) does exactly what it says: it writes text!
 
 A `TextModule` exposes three important properties:
 
@@ -107,9 +120,7 @@ The `ouptutType` property determines what the `TextModule` does with the `text` 
 
 1. Display Text (default): This has the same behavior as [above](https://github.com/Caleb-Leavell/Jatui/wiki/Modules/_edit#text); it simply prints whatever is in the `text` field.
 
-[TODO - move ApplicationModule to above this so that we discuss input first]
-
-2. Display App State: We'll discuss [later](https://github.com/Caleb-Leavell/Jatui/wiki/Modules/_edit#applicationmodule) about how to store application state (e.g., user input). This output type prints the [`toString`](https://docs.oracle.com/javase/8/docs/api/java/lang/Object.html#toString--) of whatever is stored at the location passed to the `text` field.
+2. Display App State: We discussed [above](https://github.com/Caleb-Leavell/Jatui/wiki/Modules/_edit#applicationmodule) about how to store application state (e.g., user input). This output type prints the [`toString`](https://docs.oracle.com/javase/8/docs/api/java/lang/Object.html#toString--) of whatever is stored at the location passed to the `text` field.
 
 Example:
 
@@ -117,8 +128,6 @@ Example:
 ### TextInputModule
 
 ### FunctionModule
-
-### ApplicationModule
 
 ### ContainerModule
 
