@@ -58,7 +58,7 @@ An `ApplicationModule` is the root of most Jatui TUIs. It has three main jobs:
 #### [`home`](https://caleb-leavell.github.io/Jatui/com/calebleavell/jatui/modules/ApplicationModule.Builder.html#home(com.calebleavell.jatui.modules.TUIModule.Builder)) and [`onExit`](https://caleb-leavell.github.io/Jatui/com/calebleavell/jatui/modules/ApplicationModule.Builder.html#home(com.calebleavell.jatui.modules.TUIModule.Builder))
 The `home` and `onExit` are the first and last modules to run in the TUI. By default, the `home` module is **empty**, and the `onExit` module is a `TextModule` that displays a gray-ish "Exiting..." message (You can view the current implementation of the default `onExit` [here](https://github.com/Caleb-Leavell/Jatui/blob/main/src/main/java/com/calebleavell/jatui/modules/ApplicationModule.java#L40)). 
 
-Since `ApplicationModule` is usually built before anything else is created (since other modules need to reference it), `home` and `onExit` can be set in both the builder and the built module.
+Since `ApplicationModule` is usually built before anything else is created (since other modules need to reference it, like the [FunctionModule](https://github.com/Caleb-Leavell/Jatui/wiki/Modules/_edit#functionmodule)), `home` and `onExit` can be set in both the builder and the built module.
 
 Example:
 
@@ -90,8 +90,6 @@ Exiting...
 Home 2
 Exiting Home 2...
 ```
-
-#### Application State
 
 ### TextModule
 A [`TextModule`](https://caleb-leavell.github.io/Jatui/com/calebleavell/jatui/modules/TextModule.html) does exactly what it says: it writes text!
@@ -161,6 +159,75 @@ Example:
 ### FunctionModule
 
 ### ContainerModule
+
+#### Application State
+
+Application state is stored in a `Map<String, Object>` and is referred to as the `inputMap` since the majority of shared state will involve user input in some way. Note that any runtime value that needs to be shared across modules can be stored here; it doesn't just need to be user input!
+
+Normally, application state is set directly by modules (e.g., a TextInputModule storing user input). When they do this, they call the `updateInput` method. You can directly update the value a module stores in the application state by calling `[updateInput](https://caleb-leavell.github.io/Jatui/com/calebleavell/jatui/modules/ApplicationModule.html#updateInput(java.lang.String,java.lang.Object))`:
+
+```java
+// we configure this text module to display whatever is stored in "my-state"
+TextModule.Builder displayVal = TextModule.builder("display-val", "my-state")
+        .outputType(DISPLAY_APP_STATE);
+
+ApplicationModule app = ApplicationModule.builder("app").build();
+
+app.setHome(
+    FunctionModule.builder("my-state", () -> "initial") // this sets the initial value
+        .addChildren(
+                displayVal,
+                FunctionModule.builder("update-state", () -> {
+                    app.updateInput("my-state", "updated"); // this updates the value
+
+                    
+                    // we don't specify a return value
+                    // so the "update-state" slot is left as null
+                }),
+                displayVal
+        )
+);
+
+app.start();
+
+```
+Output:
+```
+initial
+updated
+Exiting...
+```
+<br>
+
+If you need to update state without it being tied to a module, we need to call `[forceUpdateinput](https://caleb-leavell.github.io/Jatui/com/calebleavell/jatui/modules/ApplicationModule.html#forceUpdateInput(java.lang.String,java.lang.Object))`:
+
+```java
+// we configure this text module to display whatever is stored in "my-state"
+TextModule.Builder displayVal = TextModule.builder("display-val", "my-state")
+        .outputType(DISPLAY_APP_STATE);
+
+ApplicationModule app = ApplicationModule.builder("app").build();
+
+app.setHome(
+        FunctionModule.builder("update-state", () -> {
+            app.forceUpdateInput("my-state", "my-state value");
+        }).addChild(displayVal)
+);
+
+app.start();
+```
+<br>
+
+To retrieve application state, we use the input `[getInput](https://caleb-leavell.github.io/Jatui/com/calebleavell/jatui/modules/ApplicationModule.html#getInput(java.lang.String))` method. If we know what type is being stored (e.g., an integer), we can call:
+```java
+app.getInput("my-state", Integer.class)
+```
+
+Then the app will return the value, if it exists and is an integer (otherwise, it returns null!). If we don't want a null value, we can specify a [default value](https://caleb-leavell.github.io/Jatui/com/calebleavell/jatui/modules/ApplicationModule.html#getInputOrDefault(java.lang.String,java.lang.Class,java.lang.Object)):
+
+```java
+app.getInput("my-state", Integer.class, 5) // returns 5 if there is no valid input to return
+```
 
 ## Example
 
