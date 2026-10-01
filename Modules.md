@@ -216,7 +216,7 @@ new line examplenew line example
 ```
 
 #### [`outputType`](https://caleb-leavell.github.io/Jatui/com/calebleavell/jatui/modules/TextModule.Builder.html#outputType(com.calebleavell.jatui.modules.TextModule.OutputType))
-The `ouptutType` property determines what the `TextModule` does with the `text` property. There are currently two types of output types:
+The `outputType` property determines what the `TextModule` does with the `text` property. There are currently two types of output types:
 
 1. Display Text (default): This has the same behavior as [above](https://github.com/Caleb-Leavell/Jatui/wiki/Modules/_edit#text); it simply prints whatever is in the `text` field.
 
