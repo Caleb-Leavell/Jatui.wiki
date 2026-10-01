@@ -49,75 +49,6 @@ An important thing to note is that we don't call [build](https://caleb-leavell.g
 
 ## The Primitive Modules
 
-### TextModule
-A [`TextModule`](https://caleb-leavell.github.io/Jatui/com/calebleavell/jatui/modules/TextModule.html) does exactly what it says: it writes text!
-
-A `TextModule` exposes three important properties:
-
-1. `text`
-2. `printNewLine`
-3. `outputType`
-
-#### [`text`](https://caleb-leavell.github.io/Jatui/com/calebleavell/jatui/modules/TextModule.Builder.html#text(java.lang.String))
-
-The `text` property determines the text that the module outputs. Its behavior changes depending on the configured `outputType` (see [below](https://github.com/Caleb-Leavell/Jatui/wiki/Modules/_edit#outputtype)).
-
-Example:
-```java
-TextModule.Builder myText = TextModule.builder("my-text", "Hello, World!"); // required initial setting
-myText.build().start();
-
-myText.text("Updated Text"); // optional updating
-myText.build().start();
-```
-Output:
-```
-Hello, World!
-Updated Text
-```
-
-#### [`printNewLine`](https://caleb-leavell.github.io/Jatui/com/calebleavell/jatui/modules/TextModule.Builder.html#printNewLine(boolean))
-The `printNewLine` property simply flags whether the module should print a `\n` (or OS-equivalent) after writing the rest of the text. This is **true** by default.
-
-Example:
-```java
-TextModule.Builder myText = TextModule.builder("my-text", "new line example");
-
-myText.build().start();
-
-// this does nothing since
-// it's true by default
-myText.printNewLine(true);
-myText.build().start();
-
-myText.printNewLine(false);
-myText.build().start();
-myText.build().start();
-```
-
-Output:
-```
-new line example
-new line example
-new line examplenew line example
-```
-
-#### [`outputType`](https://caleb-leavell.github.io/Jatui/com/calebleavell/jatui/modules/TextModule.Builder.html#outputType(com.calebleavell.jatui.modules.TextModule.OutputType))
-The `ouptutType` property determines what the `TextModule` does with the `text` property. There are currently two types of output types:
-
-1. Display Text (default): This has the same behavior as [above](https://github.com/Caleb-Leavell/Jatui/wiki/Modules/_edit#text); it simply prints whatever is in the `text` field.
-
-2. Display App State: We discussed [above](https://github.com/Caleb-Leavell/Jatui/wiki/Modules/_edit#applicationmodule) about how to store application state (e.g., user input). This output type prints the [`toString`](https://docs.oracle.com/javase/8/docs/api/java/lang/Object.html#toString--) of whatever is stored at the location passed to the `text` field.
-
-Example:
-
-
-### TextInputModule
-
-### FunctionModule
-
-### ContainerModule
-
 ### ApplicationModule
 An `ApplicationModule` is the root of most Jatui TUIs. It has three main jobs:
 1. Provide an entry-point, or [`home`](https://caleb-leavell.github.io/Jatui/com/calebleavell/jatui/modules/ApplicationModule.Builder.html#home(com.calebleavell.jatui.modules.TUIModule.Builder)), of the TUI
@@ -127,7 +58,7 @@ An `ApplicationModule` is the root of most Jatui TUIs. It has three main jobs:
 #### [`home`](https://caleb-leavell.github.io/Jatui/com/calebleavell/jatui/modules/ApplicationModule.Builder.html#home(com.calebleavell.jatui.modules.TUIModule.Builder)) and [`onExit`](https://caleb-leavell.github.io/Jatui/com/calebleavell/jatui/modules/ApplicationModule.Builder.html#home(com.calebleavell.jatui.modules.TUIModule.Builder))
 The `home` and `onExit` are the first and last modules to run in the TUI. By default, the `home` module is **empty**, and the `onExit` module is a `TextModule` that displays a gray-ish "Exiting..." message (You can view the current implementation of the default `onExit` [here](https://github.com/Caleb-Leavell/Jatui/blob/main/src/main/java/com/calebleavell/jatui/modules/ApplicationModule.java#L40)). 
 
-Since `ApplicationModule` is usually built before anything else is created (since other modules need to reference it, like the [FunctionModule](https://github.com/Caleb-Leavell/Jatui/wiki/Modules/_edit#functionmodule)), `home` and `onExit` can be set in both the builder and the built module.
+Since `ApplicationModule` is usually built before anything else is created (since other modules need to reference it, like the [FunctionModule](https://github.com/Caleb-Leavell/Jatui/wiki/Modules#textinputmodule)), `home` and `onExit` can be set in both the builder and the built module.
 
 Example:
 
@@ -164,7 +95,7 @@ Exiting Home 2...
 
 Application state is stored in a `Map<String, Object>` and is referred to as the `inputMap` since the majority of shared state will involve user input in some way. Note that any runtime value that needs to be shared across modules can be stored here; it doesn't just need to be user input!
 
-Normally, application state is set directly by modules (e.g., a TextInputModule storing user input). When they do this, they call the `updateInput` method. You can directly update the value a module stores in the application state by calling `[updateInput](https://caleb-leavell.github.io/Jatui/com/calebleavell/jatui/modules/ApplicationModule.html#updateInput(java.lang.String,java.lang.Object))`:
+Normally, application state is set directly by modules (e.g., what a [FunctionModule ](https://github.com/Caleb-Leavell/Jatui/wiki/Modules#functionmodule) returns). When they do this, they call the `updateInput` method. You can directly update the value a module stores in the application state by calling `[updateInput](https://caleb-leavell.github.io/Jatui/com/calebleavell/jatui/modules/ApplicationModule.html#updateInput(java.lang.String,java.lang.Object)`:
 
 ```java
 // we configure this text module to display whatever is stored in "my-state"
@@ -228,6 +159,92 @@ Then the app will return the value, if it exists and is an integer (otherwise, i
 ```java
 app.getInput("my-state", Integer.class, 5) // returns 5 if there is no valid input to return
 ```
+
+<br>
+
+### TextModule
+A [`TextModule`](https://caleb-leavell.github.io/Jatui/com/calebleavell/jatui/modules/TextModule.html) does exactly what it says: it writes text!
+
+A `TextModule` exposes three important properties:
+
+1. `text`
+2. `printNewLine`
+3. `outputType`
+
+#### [`text`](https://caleb-leavell.github.io/Jatui/com/calebleavell/jatui/modules/TextModule.Builder.html#text(java.lang.String))
+
+The `text` property determines the text that the module outputs. Its behavior changes depending on the configured `outputType` (see [below](https://github.com/Caleb-Leavell/Jatui/wiki/Modules/_edit#outputtype)).
+
+Example:
+```java
+TextModule.Builder myText = TextModule.builder("my-text", "Hello, World!"); // required initial setting
+myText.build().start();
+
+myText.text("Updated Text"); // optional updating
+myText.build().start();
+```
+Output:
+```
+Hello, World!
+Updated Text
+```
+
+#### [`printNewLine`](https://caleb-leavell.github.io/Jatui/com/calebleavell/jatui/modules/TextModule.Builder.html#printNewLine(boolean))
+The `printNewLine` property simply flags whether the module should print a `\n` (or OS-equivalent) after writing the rest of the text. This is **true** by default.
+
+Example:
+```java
+TextModule.Builder myText = TextModule.builder("my-text", "new line example");
+
+myText.build().start();
+
+// this does nothing since
+// it's true by default
+myText.printNewLine(true);
+myText.build().start();
+
+myText.printNewLine(false);
+myText.build().start();
+myText.build().start();
+```
+
+Output:
+```
+new line example
+new line example
+new line examplenew line example
+```
+
+#### [`outputType`](https://caleb-leavell.github.io/Jatui/com/calebleavell/jatui/modules/TextModule.Builder.html#outputType(com.calebleavell.jatui.modules.TextModule.OutputType))
+The `ouptutType` property determines what the `TextModule` does with the `text` property. There are currently two types of output types:
+
+1. Display Text (default): This has the same behavior as [above](https://github.com/Caleb-Leavell/Jatui/wiki/Modules/_edit#text); it simply prints whatever is in the `text` field.
+
+2. Display App State: We discussed [above](https://github.com/Caleb-Leavell/Jatui/wiki/Modules/_edit#applicationmodule) about how to store application state (e.g., user input). This output type prints the [`toString`](https://docs.oracle.com/javase/8/docs/api/java/lang/Object.html#toString--) of whatever is stored at the location passed to the `text` field.
+
+Example:
+```java
+ApplicationModule app = ApplicationModule.builder("app").build();
+app.forceUpdateInput("my-state", 5);
+
+app.setHome(
+        TextModule.builder("display-state", "my-state")
+                .outputType(DISPLAY_APP_STATE)
+);
+
+app.start();
+```
+Output:
+```
+5
+Exiting...
+```
+
+### TextInputModule
+
+### FunctionModule
+
+### ContainerModule
 
 ## Example
 
