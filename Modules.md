@@ -49,48 +49,6 @@ An important thing to note is that we don't call [build](https://caleb-leavell.g
 
 ## The Primitive Modules
 
-### ApplicationModule
-An `ApplicationModule` is the root of most Jatui TUIs. It has three main jobs:
-1. Provide an entry-point, or [`home`](https://caleb-leavell.github.io/Jatui/com/calebleavell/jatui/modules/ApplicationModule.Builder.html#home(com.calebleavell.jatui.modules.TUIModule.Builder)), of the TUI
-2. Store application state while the TUI is running
-3. Provide an exit-point, or [`onExit`](https://caleb-leavell.github.io/Jatui/com/calebleavell/jatui/modules/ApplicationModule.Builder.html#home(com.calebleavell.jatui.modules.TUIModule.Builder)), after the main TUI is finished.
-
-#### [`home`](https://caleb-leavell.github.io/Jatui/com/calebleavell/jatui/modules/ApplicationModule.Builder.html#home(com.calebleavell.jatui.modules.TUIModule.Builder)) and [`onExit`](https://caleb-leavell.github.io/Jatui/com/calebleavell/jatui/modules/ApplicationModule.Builder.html#home(com.calebleavell.jatui.modules.TUIModule.Builder))
-The `home` and `onExit` are the first and last modules to run in the TUI. By default, the `home` module is **empty**, and the `onExit` module is a `TextModule` that displays a gray-ish "Exiting..." message (You can view the current implementation of the default `onExit` [here](https://github.com/Caleb-Leavell/Jatui/blob/main/src/main/java/com/calebleavell/jatui/modules/ApplicationModule.java#L40)). 
-
-Since `ApplicationModule` is usually built before anything else is created (since other modules need to reference it, like the [FunctionModule](https://github.com/Caleb-Leavell/Jatui/wiki/Modules/_edit#functionmodule)), `home` and `onExit` can be set in both the builder and the built module.
-
-Example:
-
-```java
-ApplicationModule app = ApplicationModule.builder("app")
-        .home(TextModule.builder("home1", "Home 1"))
-        .build();
-
-         // note that we don't explicitly set onExit;
-         // we'll use the default
-
-app.start();
-
-System.out.println("\n===\n");
-
-app.setHome(TextModule.builder("home2", "Home 2"));
-app.setOnExit(TextModule.builder("onExit2", "Exiting Home 2..."));
-
-app.start();
-```
-
-Output:
-```
-Home 1
-Exiting...
-
-===
-
-Home 2
-Exiting Home 2...
-```
-
 ### TextModule
 A [`TextModule`](https://caleb-leavell.github.io/Jatui/com/calebleavell/jatui/modules/TextModule.html) does exactly what it says: it writes text!
 
@@ -159,6 +117,48 @@ Example:
 ### FunctionModule
 
 ### ContainerModule
+
+### ApplicationModule
+An `ApplicationModule` is the root of most Jatui TUIs. It has three main jobs:
+1. Provide an entry-point, or [`home`](https://caleb-leavell.github.io/Jatui/com/calebleavell/jatui/modules/ApplicationModule.Builder.html#home(com.calebleavell.jatui.modules.TUIModule.Builder)), of the TUI
+2. Store application state while the TUI is running
+3. Provide an exit-point, or [`onExit`](https://caleb-leavell.github.io/Jatui/com/calebleavell/jatui/modules/ApplicationModule.Builder.html#home(com.calebleavell.jatui.modules.TUIModule.Builder)), after the main TUI is finished.
+
+#### [`home`](https://caleb-leavell.github.io/Jatui/com/calebleavell/jatui/modules/ApplicationModule.Builder.html#home(com.calebleavell.jatui.modules.TUIModule.Builder)) and [`onExit`](https://caleb-leavell.github.io/Jatui/com/calebleavell/jatui/modules/ApplicationModule.Builder.html#home(com.calebleavell.jatui.modules.TUIModule.Builder))
+The `home` and `onExit` are the first and last modules to run in the TUI. By default, the `home` module is **empty**, and the `onExit` module is a `TextModule` that displays a gray-ish "Exiting..." message (You can view the current implementation of the default `onExit` [here](https://github.com/Caleb-Leavell/Jatui/blob/main/src/main/java/com/calebleavell/jatui/modules/ApplicationModule.java#L40)). 
+
+Since `ApplicationModule` is usually built before anything else is created (since other modules need to reference it, like the [FunctionModule](https://github.com/Caleb-Leavell/Jatui/wiki/Modules/_edit#functionmodule)), `home` and `onExit` can be set in both the builder and the built module.
+
+Example:
+
+```java
+ApplicationModule app = ApplicationModule.builder("app")
+        .home(TextModule.builder("home1", "Home 1"))
+        .build();
+
+         // note that we don't explicitly set onExit;
+         // we'll use the default
+
+app.start();
+
+System.out.println("\n===\n");
+
+app.setHome(TextModule.builder("home2", "Home 2"));
+app.setOnExit(TextModule.builder("onExit2", "Exiting Home 2..."));
+
+app.start();
+```
+
+Output:
+```
+Home 1
+Exiting...
+
+===
+
+Home 2
+Exiting Home 2...
+```
 
 #### Application State
 
