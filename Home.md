@@ -16,7 +16,7 @@ Welcome to Jatui! The goal of this wiki is to provide a beginner-friendly introd
 5. [App Navigation](https://github.com/Caleb-Leavell/Jatui/wiki/App-Navigation) `x`
 6. [Templates](https://github.com/Caleb-Leavell/Jatui/wiki/Templates) `x`
 7. [Testing](https://github.com/Caleb-Leavell/Jatui/wiki/Testing) `x`
-8. [Worked Example: Random Number](https://github.com/Caleb-Leavell/Jatui/wiki/Worked-Example-1:-Random-Number) `x`
+8. [Worked Example: Random Number](https://github.com/Caleb-Leavell/Jatui/wiki/Worked-Example-1:-Random-Number) `x` (these demos are complete though!)
 9. [Worked Example: Install Wizard](https://github.com/Caleb-Leavell/Jatui/wiki/Worked-Example-2:-Install-Wizard) `x`
 10. [Worked Example: Rect Toy](https://github.com/Caleb-Leavell/Jatui/wiki/Worked-Example-3:-Rect-Toy) `x`
 
