@@ -5,16 +5,20 @@
 Welcome to Jatui! The goal of this wiki is to provide a beginner-friendly introduction to the most important features of this library. If you ever need a detailed overview of a specific feature, the javadoc is available [here](https://caleb-leavell.github.io/Jatui/).
 
 ## Table of Contents
-1. [Home](https://github.com/Caleb-Leavell/Jatui/wiki)
-2. [Modules](https://github.com/Caleb-Leavell/Jatui/wiki/Modules)
-3. [Builders and Properties](https://github.com/Caleb-Leavell/Jatui/wiki/Builders-and-Properties)
-4. [Input and Application State](https://github.com/Caleb-Leavell/Jatui/wiki/Input-and-Application-State)
-5. [App Navigation](https://github.com/Caleb-Leavell/Jatui/wiki/App-Navigation)
-6. [Templates](https://github.com/Caleb-Leavell/Jatui/wiki/Templates)
-7. [Testing](https://github.com/Caleb-Leavell/Jatui/wiki/Testing)
-8. [Worked Example: Random Number](https://github.com/Caleb-Leavell/Jatui/wiki/Worked-Example-1:-Random-Number)
-9. [Worked Example: Install Wizard](https://github.com/Caleb-Leavell/Jatui/wiki/Worked-Example-2:-Install-Wizard)
-10. [Worked Example: Rect Toy](https://github.com/Caleb-Leavell/Jatui/wiki/Worked-Example-3:-Rect-Toy)
+- `*` = Done
+- `~` = In-Progress
+- `x` = Not Started
+
+1. [Home](https://github.com/Caleb-Leavell/Jatui/wiki) `*`
+2. [Modules](https://github.com/Caleb-Leavell/Jatui/wiki/Modules) `~`
+3. [Builders and Properties](https://github.com/Caleb-Leavell/Jatui/wiki/Builders-and-Properties) `x`
+4. [Input and Application State](https://github.com/Caleb-Leavell/Jatui/wiki/Input-and-Application-State) `x`
+5. [App Navigation](https://github.com/Caleb-Leavell/Jatui/wiki/App-Navigation) `x`
+6. [Templates](https://github.com/Caleb-Leavell/Jatui/wiki/Templates) `x`
+7. [Testing](https://github.com/Caleb-Leavell/Jatui/wiki/Testing) `x`
+8. [Worked Example: Random Number](https://github.com/Caleb-Leavell/Jatui/wiki/Worked-Example-1:-Random-Number) `x`
+9. [Worked Example: Install Wizard](https://github.com/Caleb-Leavell/Jatui/wiki/Worked-Example-2:-Install-Wizard) `x`
+10. [Worked Example: Rect Toy](https://github.com/Caleb-Leavell/Jatui/wiki/Worked-Example-3:-Rect-Toy) `x`
 
 
 ## What is Jatui?
