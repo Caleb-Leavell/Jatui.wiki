@@ -95,7 +95,7 @@ Exiting Home 2...
 
 Application state is stored in a `Map<String, Object>` and is referred to as the `inputMap` since the majority of shared state will involve user input in some way. Note that any runtime value that needs to be shared across modules can be stored here; it doesn't just need to be user input!
 
-Normally, application state is set directly by modules (e.g., what a [FunctionModule ](https://github.com/Caleb-Leavell/Jatui/wiki/Modules#functionmodule) returns). When they do this, they call the `updateInput` method. You can directly update the value a module stores in the application state by calling `[updateInput](https://caleb-leavell.github.io/Jatui/com/calebleavell/jatui/modules/ApplicationModule.html#updateInput(java.lang.String,java.lang.Object)`:
+Normally, application state is set directly by modules (e.g., what a [FunctionModule ](https://github.com/Caleb-Leavell/Jatui/wiki/Modules#functionmodule) returns). When they do this, they call the `updateInput` method. You can directly update the value a module stores in the application state by calling [`updateInput`](https://caleb-leavell.github.io/Jatui/com/calebleavell/jatui/modules/ApplicationModule.html#updateInput(com.calebleavell.jatui.modules.TUIModule,java.lang.Object)):
 
 ```java
 // we configure this text module to display whatever is stored in "my-state"
@@ -130,7 +130,7 @@ Exiting...
 ```
 <br>
 
-If you need to update state without it being tied to a module, we need to call `[forceUpdateinput](https://caleb-leavell.github.io/Jatui/com/calebleavell/jatui/modules/ApplicationModule.html#forceUpdateInput(java.lang.String,java.lang.Object))`:
+If you need to update state without it being tied to a module, we need to call [`forceUpdateinput`](https://caleb-leavell.github.io/Jatui/com/calebleavell/jatui/modules/ApplicationModule.html#forceUpdateInput(java.lang.String,java.lang.Object)):
 
 ```java
 // we configure this text module to display whatever is stored in "my-state"
@@ -149,7 +149,7 @@ app.start();
 ```
 <br>
 
-To retrieve application state, we use the input `[getInput](https://caleb-leavell.github.io/Jatui/com/calebleavell/jatui/modules/ApplicationModule.html#getInput(java.lang.String))` method. If we know what type is being stored (e.g., an integer), we can call:
+To retrieve application state, we use the input [`getInput`](https://caleb-leavell.github.io/Jatui/com/calebleavell/jatui/modules/ApplicationModule.html#getInput(java.lang.String)) method. If we know what type is being stored (e.g., an integer), we can call:
 ```java
 app.getInput("my-state", Integer.class)
 ```
