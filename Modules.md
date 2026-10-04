@@ -130,7 +130,7 @@ Exiting...
 ```
 <br>
 
-If you need to update state without it being tied to a module, we need to call [`forceUpdateinput`](https://caleb-leavell.github.io/Jatui/com/calebleavell/jatui/modules/ApplicationModule.html#forceUpdateInput(java.lang.String,java.lang.Object)):
+If we need to update state without it being tied to a module, we call [`forceUpdateinput`](https://caleb-leavell.github.io/Jatui/com/calebleavell/jatui/modules/ApplicationModule.html#forceUpdateInput(java.lang.String,java.lang.Object)):
 
 ```java
 // we configure this text module to display whatever is stored in "my-state"
