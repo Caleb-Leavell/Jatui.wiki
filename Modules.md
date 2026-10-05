@@ -91,6 +91,8 @@ Home 2
 Exiting Home 2...
 ```
 
+One important thing to note is that when we set the home of our app, it automatically sets the `application`, `printStream`, `scanner`, and `enableAnsi` of the home and its children based on the app's settings (it does not set ansi). This behavior *can* be customized; we'll talk more about this [later](https://github.com/Caleb-Leavell/Jatui/wiki/Builders-and-Properties).
+
 #### Application State
 
 Application state is stored in a `Map<String, Object>` and is referred to as the `inputMap` since the majority of shared state will involve user input in some way. Note that any runtime value that needs to be shared across modules can be stored here; it doesn't just need to be user input!
@@ -149,7 +151,7 @@ app.start();
 ```
 <br>
 
-To retrieve application state, we use the input [`getInput`](https://caleb-leavell.github.io/Jatui/com/calebleavell/jatui/modules/ApplicationModule.html#getInput(java.lang.String)) method. If we know what type is being stored (e.g., an integer), we can call:
+To retrieve application state, we use the [`getInput`](https://caleb-leavell.github.io/Jatui/com/calebleavell/jatui/modules/ApplicationModule.html#getInput(java.lang.String)) method. If we know what type is being stored (e.g., an integer), we can call:
 ```java
 app.getInput("my-state", Integer.class)
 ```
@@ -157,7 +159,7 @@ app.getInput("my-state", Integer.class)
 Then the app will return the value, if it exists and is an integer (otherwise, it returns null!). If we don't want a null value, we can specify a [default value](https://caleb-leavell.github.io/Jatui/com/calebleavell/jatui/modules/ApplicationModule.html#getInputOrDefault(java.lang.String,java.lang.Class,java.lang.Object)):
 
 ```java
-app.getInput("my-state", Integer.class, 5) // returns 5 if there is no valid input to return
+app.getInputOrDefault("my-state", Integer.class, 5) // returns 5 if there is no valid input to return
 ```
 
 <br>
