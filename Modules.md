@@ -552,6 +552,11 @@ public static class DateHelper {
     }
 }
 ```
+Output:
+```
+2026-10-21
+Exiting...
+```
 
 We'll get more practice with dynamic building [later](https://github.com/Caleb-Leavell/Jatui/wiki/Worked-Example-3:-Rect-Toy).
 
