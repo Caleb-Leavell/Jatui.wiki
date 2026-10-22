@@ -557,7 +557,7 @@ public static class DateHelper {
     }
 }
 ```
-Output:
+Output (depends on when the program is run):
 ```
 2026-10-21
 Exiting...
@@ -649,7 +649,7 @@ public class DaysAfter {
     }
 }
 ```
-Output:
+Output (depends on when the program is run):
 
 <img width="347" height="227" alt="image" src="https://github.com/user-attachments/assets/210e6c18-95be-49d7-a8b1-fc602971ecb9" />
 
