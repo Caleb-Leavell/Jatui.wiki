@@ -15,11 +15,10 @@ Welcome to Jatui! The goal of this wiki is to provide a beginner-friendly introd
 4. [Builders and Properties](https://github.com/Caleb-Leavell/Jatui/wiki/Builders-and-Properties) `x`
 5. [Input and Application State](https://github.com/Caleb-Leavell/Jatui/wiki/Input-and-Application-State) `x`
 6. [App Navigation](https://github.com/Caleb-Leavell/Jatui/wiki/App-Navigation) `x`
-7. [Templates](https://github.com/Caleb-Leavell/Jatui/wiki/Templates) `x`
-8. [Testing](https://github.com/Caleb-Leavell/Jatui/wiki/Testing) `x`
-9. [Worked Example: Random Number](https://github.com/Caleb-Leavell/Jatui/wiki/Worked-Example-1:-Random-Number) `x` (the code demos are complete though!)
-10. [Worked Example: Install Wizard](https://github.com/Caleb-Leavell/Jatui/wiki/Worked-Example-2:-Install-Wizard) `x`
-11. [Worked Example: Rect Toy](https://github.com/Caleb-Leavell/Jatui/wiki/Worked-Example-3:-Rect-Toy) `x`
+7. [Testing](https://github.com/Caleb-Leavell/Jatui/wiki/Testing) `x`
+8. [Worked Example: Random Number](https://github.com/Caleb-Leavell/Jatui/wiki/Worked-Example-1:-Random-Number) `x` (the code demos are complete though!)
+9. [Worked Example: Install Wizard](https://github.com/Caleb-Leavell/Jatui/wiki/Worked-Example-2:-Install-Wizard) `x`
+10. [Worked Example: Rect Toy](https://github.com/Caleb-Leavell/Jatui/wiki/Worked-Example-3:-Rect-Toy) `x`
 
 
 ## What is Jatui?
