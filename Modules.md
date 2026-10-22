@@ -1,9 +1,11 @@
 ## A Modular Approach to TUIs
 Why might we want to modularize TUI development? Similarly to other declarative UI libraries, a modular UI framework allows for organized, dynamic, reusable units that can be run, edited, or copied as needed. Not only can this accelerate development, but it often makes code significantly more readable as well.
 
+The purpose of this section will be to give a simple introduction on the basic functionality of each type of module. We'll dive into more detailed behavior and common patterns in subsequent sections.
+
 ## The TUIModule
 
-At the core of Jatui is the [TUIModule](https://caleb-leavell.github.io/Jatui/com/calebleavell/jatui/modules/TUIModule.html). Every TUIModule has the following immutable properties:
+At the core of Jatui is the abstract [TUIModule](https://caleb-leavell.github.io/Jatui/com/calebleavell/jatui/modules/TUIModule.html) class. Every TUIModule has the following immutable properties:
 - `name` (the identifier of the module; should be unique!)
 - `application` (the [ApplicationModule](https://caleb-leavell.github.io/Jatui/com/calebleavell/jatui/modules/ApplicationModule.html) orchestrating the TUI).
 - `scanner` (to read input from)
@@ -242,11 +244,175 @@ Output:
 Exiting...
 ```
 
+### ContainerModule
+So far, we've been adding modules directly to the modules they are supposed to execute after. This really isn't the best approach because when we add a module as a "child", it communicates to someone reading the code that there's something about the parent that encapsulates it. If the goal is simply to execute modules sequentially, it would be better to organize them separately.
+
+A [`ContainerModule`](https://caleb-leavell.github.io/Jatui/com/calebleavell/jatui/modules/ContainerModule.html) is probably the simplest module: it holds other modules!
+
+Example:
+```java
+        ContainerModule.Builder home = ContainerModule.builder("home")
+                .addChildren(
+                        TextModule.builder("hello-world", "Hello, World!"),
+                        TextModule.builder("goodbye-world", "Goodbye, World!")
+                );
+
+        app.setHome(home);
+        app.start();
+```
+Output:
+```
+Hello, World!
+Goodbye, World!
+Exiting...
+```
+
+This is useful for keeping things organized and for ensuring everything executes predictably. As we'll see below, omitting a `ContainerModule` can lead to unexpected behavior!
+
 ### TextInputModule
+A [`TextInputModule`](https://caleb-leavell.github.io/Jatui/com/calebleavell/jatui/modules/TextInputModule.html) is responsible for two things:
+1. Collecting input.
+2. Delegating to handlers that decide what to do with that input.
+
+#### Collecting Input
+When we are building our `TextInputModule`, we need to decide what prompt to display before collecting input and where to collect the input from. The prompt is required, while the input source defaults to `System.in`.
+
+Example:
+```java
+ApplicationModule app = ApplicationModule.builder("app").build();
+
+TextInputModule.Builder in = TextInputModule.builder("input", "> ")
+    .addChild(TextModule.builder("display-input", "input")
+        .outputType(DISPLAY_APP_STATE));
+
+app.setHome(in);
+app.start();
+```
+Output:
+```
+> input
+input
+Exiting...
+```
+
+Note that we don't have to manually set the module's `application` to tell it where to send the input or read it from. This is handled automatically when we set it as the home module.
+
+If we want to read from a specific source, we can provide our own `Scanner`:
+```java
+Scanner fileScanner = new Scanner(new File("input.txt"));
+
+ApplicationModule app = ApplicationModule.builder("app").build();
+
+TextInputModule.Builder in = TextInputModule.builder("input", "File Content: ")
+        .scanner(fileScanner)
+        .addChild(TextModule.builder("display-input", "input")
+                .outputType(DISPLAY_APP_STATE));
+
+app.setHome(in);
+app.start();
+```
+input.txt:
+```
+myInput
+```
+Output:
+```
+File Content: myInput
+Exiting...
+```
+
+We'll discuss more about reading from and writing to default sources in the [next section](https://github.com/Caleb-Leavell/Jatui/wiki/Builders-and-Properties#builder-behavior).
+
+#### Handling Input
+
+A handler for a TextInputModule does three things:
+1. Receives input
+2. Performs an operation on the input
+3. Updates some new location in application state with the result (which can be `null`)
+
+Generally, when handling input, we want to use a [`safe handler`](https://caleb-leavell.github.io/Jatui/com/calebleavell/jatui/modules/TextInputModule.Builder.html#addSafeHandler(java.lang.String,java.util.function.Function)). If an exception is thrown while processing the input, the safe handler handles it automatically. By default, it will handle it be re-collecting input.
+
+Let's try an example where we collect an integer from the user, attempt to parse it, and print the result from the new location:
+```java
+ApplicationModule app = ApplicationModule.builder("app").build();
+
+TextInputModule.Builder in = TextInputModule.builder("input", "Input a number: ")
+        .addSafeHandler("input-to-int", input -> {
+            return Integer.parseInt(input);
+        })
+        .addChild(TextModule.builder("display-input", "input-to-int")
+                .outputType(DISPLAY_APP_STATE));
+
+app.setHome(in);
+app.start();
+```
+Observe what it outputs. Try to see what's going wrong!
+```
+Input a number: not a number!
+null
+Error: Invalid Input
+Input a number: 5
+null
+Exiting...
+```
+
+First, let's acknowledge the correct behavior: the input correctly re-ran when a non-integer was inputted. That's great! However, there are two issues:
+1. The module that displays the input runs even when the handler fails.
+2. It displays `null` instead of the parsed integer.
+What's going wrong?
+
+The problem here is we're adding the display module as a child directly of the input module. An important behavior of the `TextInputModule` is that it **always moves its handlers to be the end of the module's execution sequence.** The reason for this is that if a handler fails and re-runs a module, we want the entire input module to re-run, including children. This supports the contract that children are tightly bundled with their parents. 
+
+As a result, children of a `TextInputModule` generally can't depend on values produced by its handlers.
+
+Let's solve both of these issues by using a `ContainerModule`!
+```java
+ApplicationModule app = ApplicationModule.builder("app").build();
+
+ContainerModule.Builder home = ContainerModule.builder("home")
+.addChildren(
+        TextInputModule.builder("input", "Input a number: ")
+                .addSafeHandler("input-to-int", input -> {
+                    return Integer.parseInt(input);
+                }),
+        TextModule.builder("display-input", "input-to-int")
+                .outputType(DISPLAY_APP_STATE)
+);
+
+app.setHome(home);
+app.start();
+```
+Output:
+```
+Input a number: not a number!
+Error: Invalid Input
+Input a number: 5
+5
+Exiting...
+```
+
+Not only does this work as intended, it's also more organized!
+
+We can also further simplify by using a method reference:
+```java
+ApplicationModule app = ApplicationModule.builder("app").build();
+
+ContainerModule.Builder home = ContainerModule.builder("home")
+.addChildren(
+        TextInputModule.builder("input", "Input a number: ")
+                .addSafeHandler("input-to-int", Integer::parseInt),
+        TextModule.builder("display-input", "input-to-int")
+                .outputType(DISPLAY_APP_STATE)
+);
+
+app.setHome(home);
+app.start();
+```
+
+We'll discuss working with input in more detail in a [later section](https://github.com/Caleb-Leavell/Jatui/wiki/Input-and-Application-State).
+
 
 ### FunctionModule
-
-### ContainerModule
 
 ## Example
 
