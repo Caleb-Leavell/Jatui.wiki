@@ -57,7 +57,7 @@ An `ApplicationModule` is the root of most Jatui TUIs. It has three main jobs:
 2. Store application state while the TUI is running
 3. Provide an exit-point, or [`onExit`](https://caleb-leavell.github.io/Jatui/com/calebleavell/jatui/modules/ApplicationModule.Builder.html#home(com.calebleavell.jatui.modules.TUIModule.Builder)), after the main TUI is finished.
 
-#### [`home`](https://caleb-leavell.github.io/Jatui/com/calebleavell/jatui/modules/ApplicationModule.Builder.html#home(com.calebleavell.jatui.modules.TUIModule.Builder)) and [`onExit`](https://caleb-leavell.github.io/Jatui/com/calebleavell/jatui/modules/ApplicationModule.Builder.html#home(com.calebleavell.jatui.modules.TUIModule.Builder))
+#### [`home`](https://caleb-leavell.github.io/Jatui/com/calebleavell/jatui/modules/ApplicationModule.Builder.html#home(com.calebleavell.jatui.modules.TUIModule.Builder)) and [`onExit`](https://caleb-leavell.github.io/Jatui/com/calebleavell/jatui/modules/ApplicationModule.Builder.html#onExit(com.calebleavell.jatui.modules.TUIModule.Builder))
 The `home` and `onExit` are the first and last modules to run in the TUI. By default, the `home` module is **empty**, and the `onExit` module is a `TextModule` that displays a gray-ish "Exiting..." message (You can view the current implementation of the default `onExit` [here](https://github.com/Caleb-Leavell/Jatui/blob/main/src/main/java/com/calebleavell/jatui/modules/ApplicationModule.java#L40)). 
 
 Since `ApplicationModule` is usually built before anything else is created (since other modules need to reference it, like the [FunctionModule](https://github.com/Caleb-Leavell/Jatui/wiki/Modules#textinputmodule)), `home` and `onExit` can be set in both the builder and the built module.
@@ -134,7 +134,7 @@ Exiting...
 ```
 <br>
 
-If we need to update state without it being tied to a module, we call [`forceUpdateinput`](https://caleb-leavell.github.io/Jatui/com/calebleavell/jatui/modules/ApplicationModule.html#forceUpdateInput(java.lang.String,java.lang.Object)):
+If we need to update state without it being tied to a module, we call [`forceUpdateInput`](https://caleb-leavell.github.io/Jatui/com/calebleavell/jatui/modules/ApplicationModule.html#forceUpdateInput(java.lang.String,java.lang.Object)):
 
 ```java
 // we configure this text module to display whatever is stored in "my-state"
@@ -513,10 +513,10 @@ ContainerModule.Builder home = ContainerModule.builder("home")
             txt.text("updated text!");
             app.navigateTo(txt);
         })
+);
 
 app.setHome(home);
 app.start();
-);
 ```
 
 This way, it's explicit that we're running `txt` based on some dynamic functionality.
@@ -658,6 +658,6 @@ Output:
 
 Note that the error message displayed by a safe handler does not have styling by default. To achieve styling in the error message, custom error handling is required.
 
-Congratulations! You know have a working understanding of how to put together all the module primitives to make TUIs. Next, we'll dive into the inner workings of Builders and how to achieve complex functionality with properties.
+Congratulations! You now have a working understanding of how to put together all the module primitives to make TUIs. Next, we'll dive into the inner workings of Builders and how to achieve complex functionality with properties.
 
 *Next:* [Builders and Properties](https://github.com/Caleb-Leavell/Jatui/wiki/Builders-and-Properties)
