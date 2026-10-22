@@ -297,7 +297,7 @@ Exiting...
 
 Note that we don't have to manually set the module's `application` to tell it where to send the input or read it from. This is handled automatically when we set it as the home module.
 
-If we want to read from a specific source, we can provide our own `Scanner`:
+If we want to read from a specific source, we can provide our own [`Scanner`](https://docs.oracle.com/javase/8/docs/api/java/util/Scanner.html):
 ```java
 Scanner fileScanner = new Scanner(new File("input.txt"));
 
@@ -414,6 +414,147 @@ We'll discuss working with input in more detail in a [later section](https://git
 
 ### FunctionModule
 
-## Example
+A [`FunctionModule`](https://caleb-leavell.github.io/Jatui/com/calebleavell/jatui/modules/FunctionModule.html) is a Module that allows custom behavior to be inserted into the application. In fact, it's the underlying primitive that powers the handlers of a `TextInputModule`!
+
+A `FunctionModule` is effectively a [`Supplier`](https://docs.oracle.com/javase/8/docs/api/java/util/function/Supplier.html) that is wrapped by a module. Recall that the `inputMap` of an `ApplicationModule` stores generic `Object` objects. This means that we can return anything from a `FunctionModule`.
+
+We specify the behavior of the module when creating its builder.
+
+Example:
+```java
+ApplicationModule app = ApplicationModule.builder("app").build();
+
+ContainerModule.Builder home = ContainerModule.builder("home")
+.addChildren(
+        FunctionModule.builder("func", () -> 4),
+        TextModule.builder("display-func", "func")
+                .outputType(DISPLAY_APP_STATE)
+);
+
+app.setHome(home);
+app.start();
+```
+Output:
+```
+4
+Exiting...
+```
+
+If we don't need to return something to app state and just need to run some logic, we can provide a [`Runnable`](https://docs.oracle.com/javase/8/docs/api/java/lang/Runnable.html) instead. This is converted to a `Supplier` that returns `null` under the hood.
+
+Let's try building an application that sets the text of a `TextModule` via a `FunctionModule`, then displays that text:
+```java
+ApplicationModule app = ApplicationModule.builder("app").build();
+
+TextModule.Builder txt = TextModule.builder("txt", "old text");
+
+ContainerModule.Builder home = ContainerModule.builder("home")
+.addChildren(
+        txt,
+        FunctionModule.builder("func", () -> {
+            txt.text("updated text!");
+        }),
+        txt
+);
+
+app.setHome(home);
+app.start();
+```
+(Unexpected) Output:
+```
+old text
+old text
+Exiting...
+```
+
+Strangely, even though we update `txt` before its second appearance executes, the updated text never appears! The reason is a quirk of the execution schedule: after running a parent module, the application builds all its direct children before executing any of them. Since a built module's properties are immutable, changing the builder afterward doesn't affect modules that have already been built.
+
+Notice that when we make the second appearance of `txt` a non-direct child, it works as expected:
+```java
+ApplicationModule app = ApplicationModule.builder("app").build();
+
+TextModule.Builder txt = TextModule.builder("txt", "old text");
+
+ContainerModule.Builder home = ContainerModule.builder("home")
+.addChildren(
+        txt,
+        FunctionModule.builder("func", () -> {
+            txt.text("updated text!");
+        }),
+        ContainerModule.builder("txt-wrapper")
+                .addChild(txt)
+);
+
+app.setHome(home);
+app.start();
+```
+Output:
+```
+old text
+updated text!
+Exiting...
+```
+
+This works, but it's a bit clunky and ad-hoc. A cleaner solution is to use the [`navigateTo`](https://caleb-leavell.github.io/Jatui/com/calebleavell/jatui/modules/TUIModule.html#navigateTo(com.calebleavell.jatui.modules.TUIModule.Builder)) method built into `TUIModule`:
+```java
+ApplicationModule app = ApplicationModule.builder("app").build();
+
+TextModule.Builder txt = TextModule.builder("txt", "old text");
+
+ContainerModule.Builder home = ContainerModule.builder("home")
+.addChildren(
+        txt,
+        FunctionModule.builder("func", () -> {
+            txt.text("updated text!");
+            app.navigateTo(txt);
+        })
+
+app.setHome(home);
+app.start();
+);
+```
+
+This way, it's explicit that we're running `txt` based on some dynamic functionality.
+
+We can also set the functionality of a `FunctionModule` via non-constructor methods. Since we just learned that a `FunctionModule` enables dynamic building, this can be useful. Also note that we are free to move the logic provided to the `FunctionModule` to their own methods.
+
+Let's build a `FunctionModule` that returns the first day of 2026 until it's updated to return the current day:
+```java
+public static void main(String[] args) throws IOException {
+
+    ApplicationModule app = ApplicationModule.builder("app").build();
+
+    FunctionModule.Builder getDate = FunctionModule.builder("date", DateHelper::getNewYears)
+            .application(app); // set explicitly since getDate is outside the home tree
+
+    ContainerModule.Builder home = ContainerModule.builder("home")
+    .addChildren(
+            FunctionModule.builder("update-date", () -> {
+                getDate.function(DateHelper::getCurrDate);
+                app.navigateTo(getDate);
+            }),
+            TextModule.builder("display-date", "date")
+                    .outputType(DISPLAY_APP_STATE)
+    );
+
+    app.setHome(home);
+    app.start();
+
+}
+
+public static class DateHelper {
+    public static LocalDate getCurrDate() {
+        return LocalDate.now();
+    }
+
+    public static LocalDate getNewYears() {
+        return LocalDate.of(2026, 1, 1);
+    }
+}
+```
+
+We'll get more practice with dynamic building [later](https://github.com/Caleb-Leavell/Jatui/wiki/Worked-Example-3:-Rect-Toy).
+
+## Worked Example
 
 *Next:* [Builders and Properties](https://github.com/Caleb-Leavell/Jatui/wiki/Builders-and-Properties)
