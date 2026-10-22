@@ -658,6 +658,6 @@ Output:
 
 Note that the error message displayed by a safe handler does not have styling by default. To achieve styling in the error message, custom error handling is required.
 
-Congratulations! You now have a working understanding of how to put together all the module primitives to make TUIs. Next, we'll look out how to make reusable patterns out of primitives!
+Congratulations! You now have a working understanding of how to put together all the module primitives to make TUIs. Next, we'll look at how to turn those primitives into resusable patterns!
 
 *Next:* [Templates](https://github.com/Caleb-Leavell/Jatui/wiki/Templates)
