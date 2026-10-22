@@ -244,6 +244,8 @@ Output:
 Exiting...
 ```
 
+<br>
+
 ### ContainerModule
 So far, we've been adding modules directly to the modules they are supposed to execute after. This really isn't the best approach because when we add a module as a "child", it communicates to someone reading the code that there's something about the parent that encapsulates it. If the goal is simply to execute modules sequentially, it would be better to organize them separately.
 
@@ -268,6 +270,8 @@ Exiting...
 ```
 
 This is useful for keeping things organized and for ensuring everything executes predictably. As we'll see below, omitting a `ContainerModule` can lead to unexpected behavior!
+
+<br>
 
 ### TextInputModule
 A [`TextInputModule`](https://caleb-leavell.github.io/Jatui/com/calebleavell/jatui/modules/TextInputModule.html) is responsible for two things:
@@ -411,6 +415,7 @@ app.start();
 
 We'll discuss working with input in more detail in a [later section](https://github.com/Caleb-Leavell/Jatui/wiki/Input-and-Application-State).
 
+<br>
 
 ### FunctionModule
 
@@ -520,7 +525,7 @@ We can also set the functionality of a `FunctionModule` via non-constructor meth
 
 Let's build a `FunctionModule` that returns the first day of 2026 until it's updated to return the current day:
 ```java
-public static void main(String[] args) throws IOException {
+public static void main(String[] args) {
 
     ApplicationModule app = ApplicationModule.builder("app").build();
 
@@ -560,6 +565,99 @@ Exiting...
 
 We'll get more practice with dynamic building [later](https://github.com/Caleb-Leavell/Jatui/wiki/Worked-Example-3:-Rect-Toy).
 
+<br>
+
 ## Worked Example
+Let's incorporate all the primitive modules we've learned about into a real TUI. Let's stay on the same theme as the previous example and build a tool that gives the date n days after today. For example:
+```
+# of Days: 5
+2026-10-26
+```
+
+First, let's define the core logic of the application:
+```java
+public class DaysAfter {
+    public static void  main(String[] args) {
+
+    }
+
+    public static LocalDate nDaysFromNow(int n) {
+        return LocalDate.now().plusDays(n);
+    }
+}
+```
+
+Next, let's define our basic TUI structure:
+```java
+public static void  main(String[] args) {
+    ApplicationModule app = ApplicationModule.builder("app").build();
+
+    ContainerModule.Builder home = ContainerModule.builder("home")
+            .addChildren();
+
+    app.setHome(home);
+    app.start();
+}
+```
+
+Next, let's define our input. We want to collect the number of days from the user, as well as convert it to an integer:
+```java
+TextInputModule.builder("get-n-days", "# Of Days: ")
+        .addSafeHandler("n-days", Integer::parseInt)
+```
+
+Next, let's take that input and actually calculate the date. Note that in practice we'd probably want to make this an additional handler of the input to get the automatic handling, but since `parseInt` guarantees a non-null value, using a `FunctionModule` is sufficient for the purposes of this tutorial:
+```java
+ FunctionModule.builder("n-days-from-now", () -> {
+    int nDays = app.getInput("n-days", Integer.class);
+    return nDaysFromNow(nDays);
+})
+```
+
+Next, let's display that output:
+```java
+TextModule.builder("display-output", "n-days-from-now")
+        .outputType(TextModule.OutputType.DISPLAY_APP_STATE)
+```
+
+Finally, let's put everything together! For fun, we'll also make the input and output text blue:
+```java
+public class DaysAfter {
+    public static void  main(String[] args) {
+        ApplicationModule app = ApplicationModule.builder("app")
+                .build();
+    
+        ContainerModule.Builder home = ContainerModule.builder("home")
+                .addChildren(
+                    TextInputModule.builder("get-n-days", "# Of Days: ")
+                            .addSafeHandler("n-days", Integer::parseInt),
+                    FunctionModule.builder("n-days-from-now", () -> {
+                        int nDays = app.getInput("n-days", Integer.class);
+                        return nDaysFromNow(nDays);
+                    }),
+                    TextModule.builder("display-output", "n-days-from-now")
+                            .outputType(TextModule.OutputType.DISPLAY_APP_STATE)
+                )
+                .style(ansi().fgBlue());
+    
+        app.setHome(home);
+        app.start();
+    }
+
+    public static LocalDate nDaysFromNow(int n) {
+        return LocalDate.now().plusDays(n);
+    }
+}
+```
+Output:
+
+<img width="347" height="227" alt="image" src="https://github.com/user-attachments/assets/210e6c18-95be-49d7-a8b1-fc602971ecb9" />
+
+<br>
+<br>
+
+Note that the error message displayed by a safe handler does not have styling by default. To achieve styling in the error message, custom error handling is required.
+
+Congratulations! You know have a working understanding of how to put together all the module primitives to make TUIs. Next, we'll dive into the inner workings of Builders and how to achieve complex functionality with properties.
 
 *Next:* [Builders and Properties](https://github.com/Caleb-Leavell/Jatui/wiki/Builders-and-Properties)
