@@ -2,7 +2,7 @@
 
 *Note: This wiki is still in progress.*
 
-Welcome to Jatui! The goal of this wiki is to provide a beginner-friendly introduction to the most important features of this library. If you ever need a detailed overview of a specific feature, the javadoc is available [here](https://caleb-leavell.github.io/Jatui/).
+Welcome to Jatui! The goal of this wiki is to provide a beginner-friendly introduction to the most important features of this library. If you ever need a detailed overview of a specific feature, the javadoc is available [here](https://caleb-leavell.github.io/Jatui/). Instructions for getting set up can be found in the [README](https://github.com/Caleb-Leavell/Jatui#installation-and-getting-started).
 
 ## Table of Contents
 - `*` = Done
