@@ -11,12 +11,13 @@ Jatui supports 3 levels of abstracting complex modules that increase in both cap
 Builder Copying is the most straightforward way to abstract modules. To use this pattern, we simply define a module like normal with the properties we want to re-use.
 
 Example:
+
 Let's define a module that defines the styling for bold, gold-colored text.
 ```java
 TextModule.Builder goldText = TextModule.builder("text-template", "[placeholder]")
         .style(ansi().bold().fgRgb(255, 200, 0));
 ```
-Next, let's instantiate it by using the `[getCopy](https://caleb-leavell.github.io/Jatui/com/calebleavell/jatui/modules/TUIModule.Builder.html#getCopy())` method:
+Next, let's instantiate it by using the [`getCopy`](https://caleb-leavell.github.io/Jatui/com/calebleavell/jatui/modules/TUIModule.Builder.html#getCopy())  method:
 ```java
 TextModule.Builder instantiated1 = goldText.getCopy()
         .text("First Instance");
@@ -27,7 +28,7 @@ Output:
 
 We can also make adjustments to the copied module. 
 
-The `[getCopy](https://caleb-leavell.github.io/Jatui/com/calebleavell/jatui/modules/TUIModule.Builder.html#getCopy())` method allows us to get a fresh instance of the abstracted builder so that we can make changes to it as needed without affecting the template. Let's add a gray background:
+The [`getCopy`](https://caleb-leavell.github.io/Jatui/com/calebleavell/jatui/modules/TUIModule.Builder.html#getCopy()) method allows us to get a fresh instance of the abstracted builder so that we can make changes to it as needed without affecting the template. Let's add a gray background:
 ```java
 TextModule.Builder instantiated2 = goldText.getCopy()
         .text("Second Instance")
@@ -39,7 +40,7 @@ Output:
 
 <img width="262" height="60" alt="image" src="https://github.com/user-attachments/assets/d2c143ce-112d-4e4c-9316-b11095d2381f" />
 
-`[getCopy](https://caleb-leavell.github.io/Jatui/com/calebleavell/jatui/modules/TUIModule.Builder.html#getCopy())` is a full deep copy, so it also includes children! 
+[`getCopy`](https://caleb-leavell.github.io/Jatui/com/calebleavell/jatui/modules/TUIModule.Builder.html#getCopy()) is a full deep copy, so it also includes children! 
 
 [example]
 
