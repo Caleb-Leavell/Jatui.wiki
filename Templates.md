@@ -26,8 +26,6 @@ Output:
 
 <img width="292" height="50" alt="image" src="https://github.com/user-attachments/assets/486b20c4-d390-4381-aee4-97b26d67010e" />
 
-We can also make adjustments to the copied module. 
-
 The [`getCopy`](https://caleb-leavell.github.io/Jatui/com/calebleavell/jatui/modules/TUIModule.Builder.html#getCopy()) method allows us to get a fresh instance of the abstracted builder so that we can make changes to it as needed without affecting the template. Let's add a gray background:
 ```java
 TextModule.Builder instantiated2 = goldText.getCopy()
